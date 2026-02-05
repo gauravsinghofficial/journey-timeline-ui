@@ -1,0 +1,179 @@
+:root {
+  --accent-color: #a09f9e;
+  --text-light: #555;
+  --bg-light: #f1f1f1;
+}
+
+.app {
+  min-height: 100vh;
+  background-image: url("./assets/ai-journey-bg.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+}
+
+.app-header {
+  position: relative;
+  z-index: 2;
+}
+
+/* LOGO OVERLAY */
+.app-logo {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  height: 36px;
+  z-index: 5;
+}
+
+.timeline-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 150px 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* CENTER ROAD */
+.timeline-road {
+  position: absolute;
+  width: 70px;
+  height: calc(100% - 200px);
+  background: #111;
+  border-radius: 40px;
+  top: 150px;
+}
+
+.timeline-road::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  height: calc(100% - 40px);
+  border-left: 2px dashed #fff;
+}
+
+/* ITEMS */
+.timeline-items {
+  width: 100%;
+  max-width: 1200px;
+  z-index: 2;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+}
+
+.timeline-left,
+.timeline-center,
+.timeline-right {
+  flex: 1;
+  display: flex;
+}
+
+.timeline-left {
+  justify-content: flex-end;
+}
+
+.timeline-right {
+  justify-content: flex-start;
+}
+
+.timeline-center {
+  justify-content: center;
+}
+
+/* CARD */
+.timeline-card {
+  background: #fff;
+  padding: 20px 30px;
+  width: 380px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.timeline-card h3 {
+  margin: 12px 0 6px;
+}
+
+.timeline-card p {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 0;
+  border-top: 2px dotted var(--accent-color);
+  transform: translateY(-50%);
+}
+
+.timeline-left .timeline-card::after {
+  left: 400px;
+  width: calc(32%);
+}
+
+.timeline-right .timeline-card::after {
+  right: 400px;
+  width: calc(32%);
+}
+
+.timeline-left .timeline-card::before,
+.timeline-right .timeline-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.timeline-left .timeline-card::before {
+  right: -150px;
+}
+
+.timeline-right .timeline-card::before {
+  left: -150px;
+}
+
+.step-badge {
+  position: absolute;
+  top: -44px;
+  left: 27px;
+  color: white;
+  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  z-index: 2;
+  place-items: center;
+}
+
+/* SKILLS */
+.skills {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.skills span {
+  background: var(--bg-light);
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.flag-icon {
+  width: 64px;
+  position: absolute;
+  top: -44px;
+  left: 7px;
+}
